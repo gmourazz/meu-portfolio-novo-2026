@@ -1,14 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 
-/** `true` enquanto a media query casar; reage a mudanças (resize, rotação). */
-export function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
-  useEffect(() => {
+/**
+ * `true` enquanto a media query casar; reage a mudanças (resize, rotação).
+ * No HTML pré-renderizado vale `serverValue`; o navegador corrige logo depois da hidratação, sem erro.
+ */
+export function useMediaQuery(query: string, serverValue = false): boolean {
+  const subscribe = useCallback((onChange: () => void) => {
     const mq = window.matchMedia(query);
-    const on = () => setMatches(mq.matches);
-    on();
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
   }, [query]);
-  return matches;
+  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => serverValue);
 }

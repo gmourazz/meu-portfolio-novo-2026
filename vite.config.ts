@@ -9,15 +9,20 @@ const seoHead = (): Plugin => ({
   transformIndexHtml: html => html.replace('<!--seo-head-->', renderHead('/', 'pt')),
 });
 
-export default defineConfig({
+// Mesmo valor nos dois builds (navegador e pré-renderização): o scripts/build.mjs passa BUILD_TIME.
+const BUILD_TIME = Number(process.env.BUILD_TIME) || Date.now();
+
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), seoHead()],
+  define: { __BUILD_TIME__: String(BUILD_TIME) },
   resolve: {
     alias: { '@': path.resolve(__dirname, './src') },
   },
   build: {
     target: 'ES2020',
     reportCompressedSize: true,
-    rollupOptions: {
+    // No build de pré-renderização as dependências ficam de fora (node_modules), então não há o que separar.
+    rollupOptions: isSsrBuild ? {} : {
       output: {
         manualChunks: {
           'vendor-react': ['react', 'react-dom', 'react-router'],
@@ -26,4 +31,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

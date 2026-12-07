@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { useMessages } from '@/i18n/useMessages';
-import { useMediaQuery } from '@/shared/hooks/useMediaQuery';
 import { useCascadeIn } from '@/shared/motion/useCascadeIn';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
 import { onActivate } from '@/shared/lib/onActivate';
@@ -13,7 +12,6 @@ type Props = { items: CatalogItem[]; onOpen: (index: number) => void; animateKey
 export function ProjectGrid({ items, onOpen, animateKey }: Props) {
   const t = useMessages().allProjects;
   const ref = useRef<HTMLDivElement>(null);
-  const twoColumns = useMediaQuery('(min-width: 640px)');
   const reduced = useReducedMotion();
   useCascadeIn(ref, '.pj-card', [animateKey], {
     from: { opacity: 0, transform: 'translateY(50px) scale(.96)', filter: 'blur(8px)' },
@@ -33,7 +31,6 @@ export function ProjectGrid({ items, onOpen, animateKey }: Props) {
           onClick={() => onOpen(i)}
           onKeyDown={onActivate(() => onOpen(i))}
           className={`pf-card pj-card pf-card--${SKINS[i % 4]}`}
-          style={{ gridColumn: `span ${twoColumns ? 6 : 12}` }}
         >
           <div className="pj-card-shot">
             <img src={p.image} alt={p.title} loading="lazy" />

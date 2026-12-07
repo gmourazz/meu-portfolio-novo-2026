@@ -412,6 +412,7 @@
 .pf .pf-links a:hover, .pf .pf-links button:hover { color: #fff; background: rgba(255, 255, 255, 0.16); }
 .pf-footer { position: relative; margin-top: clamp(80px, 10vw, 140px); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13.5px; color: rgba(255, 255, 255, 0.55); }
 .pf .pf-footer a:hover { color: #fff; }
+.pf-footer-links { order: 3; flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 22px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
 
 /* ---------- Profundidade: brilho que segue o mouse, borda ao pairar, formas nos cards ---------- */
 .pf-card::after {
@@ -663,6 +664,7 @@
   .pf-contato-panel { padding: 56px 20px 28px; }
   .pf-links a, .pf-links button { padding: 12px 18px; font-size: 14px; max-width: 100%; overflow-wrap: anywhere; }
   .pf-footer { justify-content: center; text-align: center; }
+  .pf-footer-links { justify-content: center; }
   .pf-toast { right: 12px; bottom: 76px; }
   .pf-hud { left: 12px; bottom: 12px; }
   .pf-lang { top: 74px; right: 12px; }
@@ -846,3 +848,7 @@
   .pf-case-info .pf-proj-tags { align-self: stretch; justify-content: center; }
   .pf .pf-case-cta { align-self: center; }
 }
+
+/* Cards da grade de projetos: 1 por linha no celular, 2 a partir de 640px (em CSS para o HTML pré-renderizado já sair certo) */
+.pj-grid > * { grid-column: span 12; }
+@media (min-width: 640px) { .pj-grid > * { grid-column: span 6; } }

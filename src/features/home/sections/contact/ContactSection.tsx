@@ -1,8 +1,10 @@
 import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router';
+import { segmentLinks } from '@/seo/routes';
 import { CalendarDays, Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
 import { useMessages } from '@/i18n/useMessages';
+import { useLang } from '@/i18n/LanguageContext';
 import { socials, WA_LINK } from '@/data/contact';
 
 // O modal de agendamento só é baixado quando alguém vai usar (ao passar o mouse ou clicar)
@@ -13,6 +15,7 @@ const SOCIAL_ICONS = { 'E-mail': Mail, LinkedIn: Linkedin, GitHub: Github } as c
 
 export function ContactSection() {
   const t = useMessages().contact;
+  const { lang } = useLang();
   const [agendarOpen, setAgendarOpen] = useState(false);
 
   return (
@@ -40,6 +43,11 @@ export function ContactSection() {
         <footer className="pf-footer">
           <span>{t.footer}</span>
           <Link to="/criacao-de-sites">{t.services}</Link>
+          {lang === 'pt' && (
+            <nav className="pf-footer-links" aria-label="Sites por segmento">
+              {segmentLinks.map(l => <Link key={l.to} to={l.to}>{l.label}</Link>)}
+            </nav>
+          )}
           <a href="#inicio">{t.top}</a>
         </footer>
       </div>

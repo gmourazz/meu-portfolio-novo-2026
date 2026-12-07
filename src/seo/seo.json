@@ -64,6 +64,86 @@
         "en": "Some of my favorite projects: websites, landing pages, e-commerce and platforms with their own identity, built with React and TypeScript.",
         "es": "Algunos de mis proyectos favoritos: sitios, landing pages, e-commerce y plataformas con identidad propia, hechos con React y TypeScript."
       }
+    },
+    "/site-para-medicos-e-psicologos": {
+      "langs": [
+        "pt"
+      ],
+      "label": "Sites para médicos e psicólogos",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.8"
+      },
+      "title": {
+        "pt": "Site para Médicos, Psicólogos e Clínicas | Geovanna Moura"
+      },
+      "description": {
+        "pt": "Criação de site para médicos, psicólogos, psiquiatras e clínicas: design acolhedor, agendamento pelo WhatsApp, SEO local e textos dentro das regras do CFM e do CFP. Orçamento grátis."
+      }
+    },
+    "/site-para-advogados": {
+      "langs": [
+        "pt"
+      ],
+      "label": "Sites para advogados",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.8"
+      },
+      "title": {
+        "pt": "Site para Advogados e Escritórios de Advocacia | Geovanna Moura"
+      },
+      "description": {
+        "pt": "Criação de site para advogados e escritórios de advocacia: visual sóbrio, áreas de atuação, blog jurídico e contato pelo WhatsApp, seguindo o Provimento 205/2021 da OAB. Orçamento grátis."
+      }
+    },
+    "/site-para-agencia-de-viagens": {
+      "langs": [
+        "pt"
+      ],
+      "label": "Sites para agências de viagens",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.8"
+      },
+      "title": {
+        "pt": "Site para Agência de Viagens e Turismo | Geovanna Moura"
+      },
+      "description": {
+        "pt": "Criação de site e landing page para agência de viagens: uma página por roteiro, fotos que vendem, itinerário dia a dia e venda pelo WhatsApp. Prontas para anúncios. Orçamento grátis."
+      }
+    },
+    "/loja-virtual": {
+      "langs": [
+        "pt"
+      ],
+      "label": "Criação de loja virtual",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.9"
+      },
+      "title": {
+        "pt": "Criação de Loja Virtual Sob Medida com PIX e Frete | Geovanna Moura"
+      },
+      "description": {
+        "pt": "Criação de loja virtual própria: PIX e cartão com Mercado Pago, frete dos Correios via Melhor Envio, cupons e painel para gerenciar produtos e pedidos. Sem mensalidade de plataforma."
+      }
+    },
+    "/landing-page": {
+      "langs": [
+        "pt"
+      ],
+      "label": "Criação de landing page",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.9"
+      },
+      "title": {
+        "pt": "Criação de Landing Page Profissional a partir de R$ 690 | Geovanna Moura"
+      },
+      "description": {
+        "pt": "Criação de landing page profissional e rápida, com design exclusivo, WhatsApp, pixel do Meta e Google Ads, pronta para converter tráfego de anúncios. Preço fechado e orçamento grátis."
+      }
     }
   },
   "legacyRedirects": {

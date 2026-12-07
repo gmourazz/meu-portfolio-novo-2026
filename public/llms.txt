@@ -1,0 +1,27 @@
+# Geovanna Moura
+
+> Geovanna Moura é desenvolvedora web e engenheira de software brasileira, com 4 anos de experiência. Cria sites profissionais, landing pages, lojas virtuais e apps para pequenos negócios e profissionais liberais de todo o Brasil, com atendimento 100% online. Mais de 55 projetos entregues, todos avaliados com nota 5.0 pelos clientes.
+
+Contato e orçamento grátis: WhatsApp +55 34 99986-5512 · geovannamouradeveloper@gmail.com
+
+## Serviços e preços
+
+- [Criação de sites](https://geovannamoura.com.br/criacao-de-sites): planos com preço fechado. One Page (até 5 seções) R$ 590, Landing Profissional (até 7 seções) R$ 890, Landing Premium (até 10 seções) R$ 1.490, Site institucional (até 20 páginas) a partir de R$ 1.990. Todos com design exclusivo, versão para celular, SEO técnico, WhatsApp, domínio e publicação.
+- [Criação de landing page](https://geovannamoura.com.br/landing-page): páginas de venda e captação, rápidas e prontas para anúncios no Google e no Instagram (pixel do Meta, Google Ads e Analytics).
+- [Criação de loja virtual](https://geovannamoura.com.br/loja-virtual): e-commerce sob medida com PIX e cartão (Mercado Pago), frete dos Correios via Melhor Envio, cupons e painel administrativo. Sem mensalidade de plataforma.
+
+## Sites por segmento
+
+- [Sites para médicos, psicólogos e clínicas](https://geovannamoura.com.br/site-para-medicos-e-psicologos): sites de consultório com agendamento pelo WhatsApp, SEO local e textos dentro das regras do CFM e do CFP. Exemplos: Dra. Raiane Fonseca (cardiologista) e Dra. Marcela Zukeran (psiquiatra).
+- [Sites para advogados e escritórios](https://geovannamoura.com.br/site-para-advogados): sites sóbrios com áreas de atuação e blog jurídico, seguindo o Provimento 205/2021 da OAB. Exemplos: MFLAW e Hmae.
+- [Sites para agências de viagens](https://geovannamoura.com.br/site-para-agencia-de-viagens): site e uma landing page por roteiro. Exemplo: Mundo Pro Viagens (Itália, Tailândia, Peru, Atacama, Eurotrip).
+
+## Portfólio
+
+- [Página inicial](https://geovannamoura.com.br/): quem é Geovanna, processo de trabalho, tecnologias (React, Next.js, TypeScript, React Native, Node.js, PostgreSQL, Supabase), avaliações de clientes e contato.
+- [Projetos](https://geovannamoura.com.br/projects): catálogo de sites, landing pages, lojas virtuais e sistemas entregues, com links para os sites no ar.
+
+## Perfis
+
+- [LinkedIn](https://linkedin.com/in/geovanna-moura-23472b216)
+- [GitHub](https://github.com/gmourazz)

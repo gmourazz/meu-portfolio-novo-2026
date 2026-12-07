@@ -2,13 +2,14 @@ import { Link } from 'react-router';
 import { BadgeCheck } from 'lucide-react';
 import { useMessages } from '@/i18n/useMessages';
 import { PixelLabel } from '@/shared/ui/PixelLabel';
+import { useNow } from '@/shared/hooks/useNow';
 import { fill, promoDaysLeft } from '@/features/services/data';
 import { PromoPlans } from './PromoPlans';
 
 /** Arte da promoção de fim de ano (orbe, anel, planos e bônus), montada em HTML para ser animada e indexável. */
 export function PromoSection() {
   const t = useMessages().promo;
-  const days = promoDaysLeft();
+  const days = promoDaysLeft(useNow());
 
   return (
     <section id="promo" className="pr" aria-labelledby="promo-title">

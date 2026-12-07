@@ -157,7 +157,9 @@
 .sv-included p { font-size: 15px; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
 
 .sv-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; list-style: none; }
-.sv-chips li { padding: 14px 22px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line2); font-size: clamp(15px, 1.4vw, 18px); font-weight: 500; transition: box-shadow 0.3s var(--ease), transform 0.3s var(--ease); }
+.sv-chips li { border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line2); font-size: clamp(15px, 1.4vw, 18px); font-weight: 500; transition: box-shadow 0.3s var(--ease), transform 0.3s var(--ease); }
+.sv-chips li > * { display: block; padding: 14px 22px; }
+.sv-chips li:has(a) { box-shadow: inset 0 0 0 1px var(--neon); }
 .sv-chips li:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1.5px var(--neon), 0 14px 30px -18px var(--neon); }
 
 .sv-faq { max-width: 920px; margin-top: 44px; }
@@ -176,4 +178,36 @@
   .sv-h1 .pf-h2-b { margin-left: 0; }
   .sv-stats { grid-template-columns: 1fr; }
   .sv-stats > div { flex-direction: column-reverse; padding: 16px 18px; }
+}
+
+/* ---------- Páginas por segmento (/site-para-..., /loja-virtual, /landing-page) ---------- */
+.nc-h1 { font-size: clamp(40px, 6.2vw, 96px); }
+/* títulos de seção longos ("Por que o escritório / precisa de um site"): a segunda linha vai para baixo, não ao lado */
+.nc-h2 > span { grid-template-columns: auto; }
+.nc-h2 .pf-h2-b { grid-column: 1; grid-row: 2; margin: -0.1em 0 0 0.6em; }
+.nc-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 18px; margin-top: 44px; list-style: none; }
+.nc-cases--one { grid-template-columns: minmax(0, 1fr); }
+.nc-cases--one .nc-case { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.nc-case { display: flex; flex-direction: column; border-radius: 32px; }
+.nc-case-shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #fff; }
+.nc-case-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.8s var(--ease); }
+.nc-case:hover .nc-case-shot img { transform: scale(1.03); }
+.nc-case-body { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 28px; }
+.nc-case-cat { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--neon); }
+.nc-case h3 { font-size: clamp(22px, 2vw, 28px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.1; }
+.nc-case-body > p { font-size: 15px; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+.nc-case blockquote { padding: 16px 18px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.nc-case blockquote p { font-size: 14.5px; line-height: 1.6; font-style: italic; }
+.nc-case cite { display: block; margin-top: 8px; font-size: 13px; font-style: normal; font-weight: 600; }
+.pf .nc-case-link { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px; font-weight: 600; color: var(--ink); border-bottom: 1.5px solid var(--neon); }
+.nc-check { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px 28px; margin-top: 44px; list-style: none; }
+.nc-check li { display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line2); font-size: 16.5px; line-height: 1.45; }
+.nc-check li > span { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--neon); color: #fff; }
+.pf .nc-link { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
+@media (max-width: 760px) {
+  .sv-h1.nc-h1 { font-size: clamp(34px, 10.4vw, 56px); }
+  .nc-h2 .pf-h2-b { margin-left: 0; }
+  .sv-hero .pf-float { display: none; }
+  .nc-cases--one .nc-case { display: flex; }
+  .nc-case-body { padding: 22px; }
 }

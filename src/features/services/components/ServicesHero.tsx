@@ -4,9 +4,19 @@ import { PixelLabel } from '@/shared/ui/PixelLabel';
 import { useMessages } from '@/i18n/useMessages';
 import { WA_URL } from '@/services/whatsapp';
 
-/** Topo da página de criação de sites: H1 com as palavras que as pessoas buscam, chamada e números. */
-export function ServicesHero() {
+type Props = {
+  kicker?: string; title?: [string, string]; lead?: string; waHref?: string; className?: string;
+  /** Botão secundário [texto, link]. Padrão: ver os planos. */
+  secondary?: [string, string];
+};
+
+/**
+ * Topo da página de criação de sites: H1 com as palavras que as pessoas buscam, chamada e números.
+ * As páginas por segmento reaproveitam passando o próprio texto e a mensagem do WhatsApp.
+ */
+export function ServicesHero({ kicker, title, lead, waHref = WA_URL, className = '', secondary }: Props) {
   const t = useMessages().services;
+  const [top, bottom] = title ?? t.title;
   return (
     <section id="inicio" className="pj-hero sv-hero">
       <div className="pj-hero-glow" />
@@ -15,14 +25,14 @@ export function ServicesHero() {
       <div data-depth="0.5" className="pf-float" style={{ top: '56%', right: '5%' }}><div data-spin className="pf-ring" /></div>
 
       <div className="pf-wrap pf-rel">
-        <PixelLabel tone="neon">{t.kicker}</PixelLabel>
-        <SectionTitle as="h1" top={t.title[0]} bottom={t.title[1]} className="sv-h1" />
-        <p className="pf-lead sv-lead">{t.lead}</p>
+        <PixelLabel tone="neon">{kicker ?? t.kicker}</PixelLabel>
+        <SectionTitle as="h1" top={top} bottom={bottom} className={`sv-h1 ${className}`} />
+        <p className="pf-lead sv-lead">{lead ?? t.lead}</p>
         <div className="sv-ctas">
-          <a href={WA_URL} target="_blank" rel="noopener noreferrer" data-magnet className="pf-btn-start sv-btn-wa">
+          <a href={waHref} target="_blank" rel="noopener noreferrer" data-magnet className="pf-btn-start sv-btn-wa">
             <span>{t.ctaPrimary}</span><span><MessageCircle size={20} /></span>
           </a>
-          <a href="#planos" data-magnet className="pf-btn-ghost">{t.ctaSecondary}</a>
+          <a href={secondary?.[1] ?? '#planos'} data-magnet className="pf-btn-ghost">{secondary?.[0] ?? t.ctaSecondary}</a>
         </div>
         <dl className="sv-stats">
           {t.stats.map(([value, label]) => (

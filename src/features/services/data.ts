@@ -39,3 +39,9 @@ export const fill = (template: string, n: number | string) => template.replace('
 
 /** Ícones dos itens "o que vem no seu site", na mesma ordem dos textos em `services.included`. */
 export const includedIcons: LucideIcon[] = [Palette, Smartphone, Search, Gauge, MessageCircle, Globe, BarChart3, Headset];
+
+/** Página por segmento de cada chip de `services.niches` (mesma ordem; null quando não há página própria). Os links só aparecem em português. */
+export const nicheChipLinks: (string | null)[] = [
+  '/site-para-medicos-e-psicologos', '/site-para-medicos-e-psicologos', '/site-para-advogados', '/loja-virtual',
+  '/site-para-agencia-de-viagens', null, null, null,
+];

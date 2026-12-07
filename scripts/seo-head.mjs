@@ -7,6 +7,12 @@ export const LANGS = ['pt', 'en', 'es'];
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+/** Idiomas em que a rota existe (as páginas por segmento têm `langs: ["pt"]`). */
+export const routeLangs = route => seo.routes[route].langs ?? LANGS;
+
+/** hreflang de uma rota: um por idioma em que ela existe + x-default (português). */
+export const alternatesOf = route => [...routeLangs(route).map(l => [seo.htmlLang[l], pageUrl(route, l)]), ['x-default', pageUrl(route, 'pt')]];
+
 export const pageUrl = (route, lang = 'pt') => `${seo.siteUrl}${route}${lang === 'pt' ? '' : `?lang=${lang}`}`;
 
 const graph = () => ({
@@ -66,7 +72,7 @@ export function renderHead(route = '/', lang = 'pt') {
   const description = page.description[lang];
   const url = pageUrl(route, lang);
   const image = seo.siteUrl + seo.ogImage.path;
-  const alternates = [...LANGS.map(l => [seo.htmlLang[l], pageUrl(route, l)]), ['x-default', pageUrl(route, 'pt')]]
+  const alternates = alternatesOf(route)
     .map(([hl, href]) => `    <link rel="alternate" hreflang="${hl}" href="${href}" data-seo />`).join('\n');
   return `<!--seo:start-->
     <title>${esc(title)}</title>

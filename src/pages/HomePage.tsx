@@ -13,6 +13,7 @@ import { MarqueeStrip } from '@/shared/ui/MarqueeStrip';
 import { marqueeWords } from '@/features/home/data';
 import { usePageMotion } from '@/shared/motion/usePageMotion';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
+import { useNow } from '@/shared/hooks/useNow';
 import { useLang } from '@/i18n/LanguageContext';
 import { useMessages } from '@/i18n/useMessages';
 import { useSeo } from '@/seo/useSeo';
@@ -23,7 +24,7 @@ export function HomePage() {
   const { lang } = useLang();
   const { achievements, nav: { skip: skipLabel } } = useMessages();
   const [active, setActive] = useState('inicio');
-  const promo = isPromoActive();
+  const promo = isPromoActive(useNow());
   const unlockedRef = useRef(new Set<string>());
   const [unlocked, setUnlocked] = useState(0);
   const [toast, setToast] = useState<{ id: string; key: number } | null>(null);

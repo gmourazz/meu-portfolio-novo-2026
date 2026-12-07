@@ -11,6 +11,7 @@ import { usePageMotion } from '@/shared/motion/usePageMotion';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
 import { useLang } from '@/i18n/LanguageContext';
 import { useMessages } from '@/i18n/useMessages';
+import { JsonLd } from '@/seo/JsonLd';
 import { useSeo } from '@/seo/useSeo';
 import { projectsJsonLd } from '@/features/projects/seo';
 
@@ -30,7 +31,7 @@ export function ProjectsPage() {
   const [open, setOpen] = useState(-1);
 
   usePageMotion(rootRef, !reduced, noop, lang);
-  useSeo('/projects', projectsJsonLd(lang, t.current));
+  useSeo('/projects');
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const items = filter === 'all' ? catalog : catalog.filter(p => p.type === filter);
@@ -42,6 +43,7 @@ export function ProjectsPage() {
   return (
     <div ref={rootRef} className={`pf pj-static ${reduced ? '' : 'pf-motion'}`}>
       <a href="#conteudo" className="pf-skip">{messages.nav.skip}</a>
+      <JsonLd data={projectsJsonLd(lang, t.current)} />
       <div data-pf="progress" className="pf-progress" />
       <ProjectsHeader />
       <main id="conteudo">

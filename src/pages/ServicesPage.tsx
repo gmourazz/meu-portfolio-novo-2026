@@ -8,8 +8,10 @@ import { servicesJsonLd } from '@/features/services/seo';
 import { ContactSection, ProcessSection, ProjectsSection, ReviewsSection } from '@/features/home/sections';
 import { usePageMotion } from '@/shared/motion/usePageMotion';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
+import { useNow } from '@/shared/hooks/useNow';
 import { useLang } from '@/i18n/LanguageContext';
 import { useMessages } from '@/i18n/useMessages';
+import { JsonLd } from '@/seo/JsonLd';
 import { useSeo } from '@/seo/useSeo';
 
 const noop = () => {};
@@ -20,15 +22,16 @@ export function ServicesPage() {
   const reduced = useReducedMotion();
   const { lang } = useLang();
   const t = useMessages();
-  const promo = isPromoActive();
+  const promo = isPromoActive(useNow());
 
   usePageMotion(rootRef, !reduced, noop, lang);
-  useSeo('/criacao-de-sites', servicesJsonLd(lang, t, promo));
+  useSeo('/criacao-de-sites');
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
     <div ref={rootRef} className={`pf pj-static ${reduced ? '' : 'pf-motion'}`}>
       <a href="#conteudo" className="pf-skip">{t.nav.skip}</a>
+      <JsonLd data={servicesJsonLd(lang, t, promo)} />
       <div data-pf="progress" className="pf-progress" />
       {promo && <PromoBar href="#planos" />}
       <div className="pf-rel">

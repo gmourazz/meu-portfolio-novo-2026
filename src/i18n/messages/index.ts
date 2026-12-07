@@ -13,9 +13,6 @@ const loaders: Record<Exclude<Lang, 'pt'>, () => Promise<Messages>> = {
 
 const cache: Partial<Record<Lang, Messages>> = { pt };
 
-/** Textos já carregados do idioma, se houver (usado para trocar de idioma sem esperar). */
-export const getLoadedMessages = (lang: Lang) => cache[lang];
-
 /** Baixa (uma vez) e devolve os textos do idioma. */
 export async function loadMessages(lang: Lang): Promise<Messages> {
   const cached = cache[lang];

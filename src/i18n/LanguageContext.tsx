@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { defaultMessages, getLoadedMessages, loadMessages, type Messages } from './messages';
+import { defaultMessages, loadMessages, type Messages } from './messages';
 
 export type Lang = 'pt' | 'en' | 'es';
 
@@ -32,20 +32,17 @@ function initialLang(): Lang {
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<{ lang: Lang; messages: Messages } | null>(() => {
-    const lang = initialLang();
-    const messages = getLoadedMessages(lang);
-    return messages ? { lang, messages } : null;
-  });
+  // Começa sempre em português, como o HTML pré-renderizado (senão a hidratação não bate).
+  // Se a visita pediu outro idioma, os textos dele são baixados e aplicados logo em seguida.
+  const [state, setState] = useState<{ lang: Lang; messages: Messages }>({ lang: 'pt', messages: defaultMessages });
 
-  // Idioma inicial que não é o padrão: baixa os textos antes do primeiro desenho
   useEffect(() => {
-    if (state) return;
-    let alive = true;
     const lang = initialLang();
+    if (lang === 'pt') return;
+    let alive = true;
     loadMessages(lang).then(messages => { if (alive) setState({ lang, messages }); });
     return () => { alive = false; };
-  }, [state]);
+  }, []);
 
   const setLang = useCallback((lang: Lang) => {
     try { localStorage.setItem('lang', lang); } catch { /* sem persistência */ }
@@ -53,8 +50,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
   const prefetch = useCallback((lang: Lang) => { void loadMessages(lang); }, []);
 
-  const value = useMemo(() => state && ({ ...state, setLang, prefetch }), [state, setLang, prefetch]);
-  if (!value) return null;
+  const value = useMemo(() => ({ ...state, setLang, prefetch }), [state, setLang, prefetch]);
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+/** Força português para um trecho (páginas só em PT, como as de segmento): ignora o idioma escolhido. */
+export function PortugueseOnly({ children }: { children: ReactNode }) {
+  const parent = useContext(Ctx);
+  const value = useMemo(() => ({ ...parent, lang: 'pt' as Lang, messages: defaultMessages }), [parent]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

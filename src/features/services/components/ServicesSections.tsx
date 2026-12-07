@@ -2,7 +2,9 @@ import { SectionTitle } from '@/shared/ui/SectionTitle';
 import { IconTile } from '@/shared/ui/IconTile';
 import { useMessages } from '@/i18n/useMessages';
 import { PixelLabel } from '@/shared/ui/PixelLabel';
-import { includedIcons } from '@/features/services/data';
+import { includedIcons, nicheChipLinks } from '@/features/services/data';
+import { Link } from 'react-router';
+import { useLang } from '@/i18n/LanguageContext';
 import { PromoPlans } from './PromoPlans';
 
 /** "O que vem no seu site": recursos incluídos em todos os planos. */
@@ -29,6 +31,7 @@ export function ServicesIncluded() {
 /** Segmentos atendidos: ajuda o visitante a se reconhecer (e o Google a entender para quem é o serviço). */
 export function ServicesNiches() {
   const t = useMessages().services;
+  const { lang } = useLang();
   return (
     <section className="sv-section sv-niches">
       <div className="pf-wrap">
@@ -37,7 +40,10 @@ export function ServicesNiches() {
           <p className="pf-sub sv-sub">{t.nichesSub}</p>
         </div>
         <ul className="sv-chips">
-          {t.niches.map(n => <li key={n} data-reveal>{n}</li>)}
+          {t.niches.map((n, i) => {
+            const to = nicheChipLinks[i];
+            return <li key={n} data-reveal>{to && lang === 'pt' ? <Link to={to}>{n}</Link> : <span>{n}</span>}</li>;
+          })}
         </ul>
       </div>
     </section>
@@ -45,14 +51,14 @@ export function ServicesNiches() {
 }
 
 /** Perguntas frequentes em <details>: abre sem JavaScript e alimenta o FAQPage dos dados estruturados. */
-export function ServicesFaq() {
+export function ServicesFaq({ items }: { items?: [string, string][] }) {
   const t = useMessages().services;
   return (
     <section id="faq" className="sv-section">
       <div className="pf-wrap">
         <SectionTitle top={t.faqTitle[0]} bottom={t.faqTitle[1]} />
         <div className="sv-faq">
-          {t.faq.map(([q, a], i) => (
+          {(items ?? t.faq).map(([q, a], i) => (
             <details key={q} data-reveal open={i === 0}>
               <summary><h3>{q}</h3><span aria-hidden>+</span></summary>
               <p>{a}</p>
