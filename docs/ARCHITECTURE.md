@@ -11,9 +11,10 @@ src/
   features/   uma pasta por funcionalidade
     home/       seções da home (hero, about, story, mobile, projects, case-study, process, evolution, stack, reviews, contact)
     projects/   catálogo, filtros, grade, lista e modal da página /projects
+    services/   planos, promoção (faixa + seção da home) e a página /criacao-de-sites (hero, incluso, segmentos, FAQ, JSON-LD)
     scheduling/ modal de agendamento (Google Calendar)
   shared/     reaproveitável, sem regra de negócio
-    ui/         SectionTitle, PixelLabel, IconTile, MarqueeStrip, LangSwitch
+    ui/         SectionTitle, PixelLabel, IconTile, MarqueeStrip, LangSwitch, SubpageHeader
     hooks/      useModal, useMediaQuery, useCycle, useFollowPointer, useReducedMotion
     motion/     usePageMotion + um módulo por efeito (loops, scroll, pointer, reveal, particles)
     lib/        funções puras pequenas
@@ -21,7 +22,7 @@ src/
   seo/        seo.json (fonte única) e useSeo
   data/       dados puros (projetos, certificados, depoimentos, contato)
   services/   integrações externas (WhatsApp)
-  styles/     base.css (reset), fonts.css, portfolio.css (home e projetos), scheduling.css
+  styles/     base.css (reset), fonts.css, portfolio.css (home e projetos), scheduling.css, services.css (promoção e /criacao-de-sites)
 scripts/      seo-head.mjs (gera o <head>) e postbuild.mjs (páginas por rota, 404, sitemap)
 ```
 
@@ -59,3 +60,9 @@ Com `prefers-reduced-motion`, `motion` vira `false` e só o essencial roda (prog
 ## Qualidade
 
 `npm run check` = `tsc` + ESLint (TypeScript + regras de hooks) + build. Modais seguem o padrão de acessibilidade (`useModal`: foco preso, Esc, foco devolvido), há link "pular para o conteúdo", `<main>`, ordem de títulos válida e contraste AA nos textos (tokens `--neon-ink` e `--neon-deep`).
+
+## Promoção e página de serviço
+
+- `features/services/data.ts` guarda os planos (preço normal e promocional) e `PROMO_END`. Enquanto a data não passa, a home mostra a faixa do topo e a seção `#promo`, e `/criacao-de-sites` mostra o preço promocional. Depois, a promoção some sozinha e os planos voltam ao preço normal: nada precisa ser removido à mão.
+- Cada plano abre o WhatsApp com o nome e o preço na mensagem (`planWhatsAppUrl`).
+- `/criacao-de-sites` é a página pensada para busca ("criar site", "fazer site", "desenvolvedora de sites"): H1 e textos com essas palavras, FAQ com `FAQPage`, `Service` com `Offer` em BRL e trilha (`BreadcrumbList`). O `<head>` global ainda tem um `ProfessionalService`.

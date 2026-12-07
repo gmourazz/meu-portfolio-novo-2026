@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
+import { Link } from 'react-router';
 import { CalendarDays, Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
 import { useMessages } from '@/i18n/useMessages';
@@ -38,6 +39,7 @@ export function ContactSection() {
         </div>
         <footer className="pf-footer">
           <span>{t.footer}</span>
+          <Link to="/criacao-de-sites">{t.services}</Link>
           <a href="#inicio">{t.top}</a>
         </footer>
       </div>

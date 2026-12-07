@@ -6,6 +6,9 @@ import {
   HeroSection, AboutSection, ManifestoSection, StorySection, MobileSection, ProjectsSection,
   CaseStudySection, ProcessSection, EvolutionSection, StackSection, ReviewsSection, ContactSection,
 } from '@/features/home/sections';
+import { PromoBar } from '@/features/services/components/PromoBar';
+import { PromoSection } from '@/features/services/components/PromoSection';
+import { isPromoActive } from '@/features/services/data';
 import { MarqueeStrip } from '@/shared/ui/MarqueeStrip';
 import { marqueeWords } from '@/features/home/data';
 import { usePageMotion } from '@/shared/motion/usePageMotion';
@@ -20,6 +23,7 @@ export function HomePage() {
   const { lang } = useLang();
   const { achievements, nav: { skip: skipLabel } } = useMessages();
   const [active, setActive] = useState('inicio');
+  const promo = isPromoActive();
   const unlockedRef = useRef(new Set<string>());
   const [unlocked, setUnlocked] = useState(0);
   const [toast, setToast] = useState<{ id: string; key: number } | null>(null);
@@ -50,22 +54,26 @@ export function HomePage() {
     <div ref={rootRef} className={`pf pj-static ${reduced ? '' : 'pf-motion'}`}>
       <a href="#conteudo" className="pf-skip">{skipLabel}</a>
       <GameHud unlocked={unlocked} toast={toast} />
-      <PillNav active={active} />
-      <main id="conteudo">
-        <HeroSection />
-        <MarqueeStrip words={marqueeWords} repeat={4} />
-        <AboutSection />
-        <ManifestoSection />
-        <StorySection />
-        <MobileSection />
-        <ProjectsSection />
-        <CaseStudySection />
-        <ProcessSection />
-        <EvolutionSection />
-        <StackSection />
-        <ReviewsSection />
-        <ContactSection />
-      </main>
+      {promo && <PromoBar href="#promo" />}
+      <div className="pf-rel">
+        <PillNav active={active} />
+        <main id="conteudo">
+          <HeroSection />
+          {promo && <PromoSection />}
+          <MarqueeStrip words={marqueeWords} repeat={4} />
+          <AboutSection />
+          <ManifestoSection />
+          <StorySection />
+          <MobileSection />
+          <ProjectsSection />
+          <CaseStudySection />
+          <ProcessSection />
+          <EvolutionSection />
+          <StackSection />
+          <ReviewsSection />
+          <ContactSection />
+        </main>
+      </div>
     </div>
   );
 }

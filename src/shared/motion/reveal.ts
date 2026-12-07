@@ -13,11 +13,12 @@ export function setupReveal({ motion, all }: Scope): Disposer {
   return () => observer.disconnect();
 }
 
-/** Números `[data-count]` contam de 0 até o valor (com `data-suffix` e `data-decimals`) quando ficam visíveis. */
+/** Números `[data-count]` contam de 0 até o valor (com `data-suffix`, `data-decimals` e `data-group` = milhar com ponto) quando ficam visíveis. */
 export function setupCounters({ motion, all }: Scope): Disposer {
   if (!motion) return () => {};
   const render = (el: HTMLElement, value: number) => {
-    el.textContent = value.toFixed(Number(el.dataset.decimals ?? 0)) + (el.dataset.suffix ?? '');
+    const text = 'group' in el.dataset ? Math.round(value).toLocaleString('pt-BR') : value.toFixed(Number(el.dataset.decimals ?? 0));
+    el.textContent = text + (el.dataset.suffix ?? '');
   };
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
     if (!entry.isIntersecting) return;

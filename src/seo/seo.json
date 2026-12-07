@@ -1,25 +1,59 @@
 {
   "siteUrl": "https://geovannamoura.com.br",
   "siteName": "Geovanna Moura",
-  "locales": { "pt": "pt_BR", "en": "en_US", "es": "es_ES" },
-  "htmlLang": { "pt": "pt-BR", "en": "en", "es": "es" },
-  "ogImage": { "path": "/og-image.jpg", "width": 1200, "height": 630 },
+  "locales": {
+    "pt": "pt_BR",
+    "en": "en_US",
+    "es": "es_ES"
+  },
+  "htmlLang": {
+    "pt": "pt-BR",
+    "en": "en",
+    "es": "es"
+  },
+  "ogImage": {
+    "path": "/og-image.jpg",
+    "width": 1200,
+    "height": 630
+  },
   "routes": {
     "/": {
-      "sitemap": { "changefreq": "monthly", "priority": "1.0" },
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "1.0"
+      },
       "title": {
-        "pt": "Geovanna Moura | Engenheira de Software, Web e Mobile",
-        "en": "Geovanna Moura | Software Engineer, Web and Mobile",
-        "es": "Geovanna Moura | Ingeniera de Software, Web y Mobile"
+        "pt": "Geovanna Moura | Criação de Sites e Apps, Desenvolvedora Web",
+        "en": "Geovanna Moura | Website and App Developer, Software Engineer",
+        "es": "Geovanna Moura | Creación de Sitios y Apps, Desarrolladora Web"
       },
       "description": {
-        "pt": "Engenheira de Software que cria sites e apps web e mobile com React, React Native e TypeScript. Mais de 55 projetos entregues com nota 5.0. Vamos conversar?",
-        "en": "Software engineer building websites and web and mobile apps with React, React Native and TypeScript. 55+ projects delivered, all rated 5.0. Let's talk?",
-        "es": "Ingeniera de Software que crea sitios y apps web y mobile con React, React Native y TypeScript. Más de 55 proyectos entregados con nota 5.0. ¿Hablamos?"
+        "pt": "Desenvolvedora de sites e engenheira de software: criação de sites profissionais, landing pages, lojas virtuais e apps. +55 projetos entregues, nota 5.0. Orçamento grátis no WhatsApp.",
+        "en": "Web developer and software engineer: professional websites, landing pages, online stores and apps. 55+ projects delivered, all rated 5.0. Free quote on WhatsApp.",
+        "es": "Desarrolladora web e ingeniera de software: creación de sitios profesionales, landing pages, tiendas online y apps. +55 proyectos entregados, nota 5.0. Presupuesto gratis por WhatsApp."
+      }
+    },
+    "/criacao-de-sites": {
+      "sitemap": {
+        "changefreq": "weekly",
+        "priority": "0.9"
+      },
+      "title": {
+        "pt": "Criação de Sites Profissionais a partir de R$ 490 | Geovanna Moura",
+        "en": "Professional Website Design from R$ 490 | Geovanna Moura",
+        "es": "Creación de Sitios Profesionales desde R$ 490 | Geovanna Moura"
+      },
+      "description": {
+        "pt": "Quer criar um site? Desenvolvedora web faz sites, landing pages e lojas virtuais sob medida, rápidos e prontos para o Google. Planos com preço fechado e orçamento grátis no WhatsApp.",
+        "en": "Want a website? Web developer building custom websites, landing pages and online stores, fast and ready for Google. Fixed-price plans and a free quote on WhatsApp.",
+        "es": "¿Quieres crear un sitio web? Desarrolladora web hace sitios, landing pages y tiendas online a medida, rápidos y listos para Google. Planes con precio cerrado y presupuesto gratis por WhatsApp."
       }
     },
     "/projects": {
-      "sitemap": { "changefreq": "monthly", "priority": "0.8" },
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.8"
+      },
       "title": {
         "pt": "Projetos | Geovanna Moura, Engenheira de Software",
         "en": "Projects | Geovanna Moura, Software Engineer",
