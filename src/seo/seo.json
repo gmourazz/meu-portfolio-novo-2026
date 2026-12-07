@@ -36,6 +36,7 @@
     "/about": "/#sobre",
     "/technologies": "/#stack",
     "/certificates": "/#stack",
-    "/contact": "/#contato"
+    "/contact": "/#contato",
+    "/projetos": "/projects"
   }
 }
