@@ -13,6 +13,14 @@
       } catch (e) {}
     </script>
 
+    <!-- Fonte carregada em paralelo (antes ficava encadeada dentro do CSS) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Press+Start+2P&display=swap" />
+
+    <!-- Foto do hero (LCP) -->
+    <link rel="preload" as="image" href="/eu.webp" type="image/webp" fetchpriority="high" />
+
     <!-- Primary SEO -->
     <title>Geovanna Moura — Desenvolvedora Web Frontend</title>
     <meta name="description" content="Desenvolvedora web com 4+ anos de experiência. Crio sites performáticos, responsivos e que convertem. React, TypeScript, UI/UX. 57+ projetos entregues com nota 5.0." />

@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
-const imgGeovanna = '/eu.jpeg';
+const imgGeovanna = '/eu.webp';
 
 const stars = [
   { size: 2, top: '6%',  left: '12%', dur: 2.1, delay: 0 },

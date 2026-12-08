@@ -1,0 +1,11 @@
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/projetos/*
+  Cache-Control: public, max-age=2592000
+
+/certificados/*
+  Cache-Control: public, max-age=2592000
+
+/eu.webp
+  Cache-Control: public, max-age=2592000
