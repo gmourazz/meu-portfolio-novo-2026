@@ -142,6 +142,8 @@
 .pf-h1 { position: relative; z-index: 1; font-weight: 700; font-size: clamp(68px, 14.5vw, 232px); line-height: 0.84; letter-spacing: -0.07em; }
 .pf-h1 > span { will-change: transform; cursor: default; }
 .pf-h1-l1 { display: block; }
+.pf .pf-h1-sub { display: block; margin-bottom: 0.9em; font-size: clamp(12px, 1.05vw, 15px); font-weight: 500; line-height: 1.4; letter-spacing: 0.04em; color: var(--muted); will-change: auto; }
+.pf-avatar-lvl::before { content: attr(data-lvl); }
 .pf-h1-l2 { display: flex; align-items: center; justify-content: flex-end; gap: 0.12em; }
 .pf-avatar {
   flex: none; display: inline-block; position: relative; width: 0.8em; height: 0.8em; border-radius: 50%; padding: 0.03em;

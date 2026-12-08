@@ -16,7 +16,8 @@ export const es: Messages = {
   },
   hero: {
     available: 'Disponible para proyectos', role: 'Ingeniera de Software',
-    leadPre: 'Creo ', leadStrong: 'soluciones modernas, de alto rendimiento y con identidad', leadPost: ', de la idea hasta la publicación.',
+    h1Sub: 'Desarrolladora web · Creación de sitios y apps',
+    leadPre: 'Creo ', leadStrong: 'sitios web, landing pages, tiendas online y apps', leadPost: ' modernos, rápidos y con identidad, de la idea hasta la publicación.',
     start: 'PRESS START', resume: 'Currículum ↗',
   },
   about: {

@@ -3,7 +3,7 @@ import { ArrowUpRight, Check } from 'lucide-react';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
 import { IconTile } from '@/shared/ui/IconTile';
 import { projects } from '@/data/projects';
-import { segmentLinks } from '@/seo/routes';
+import { articleLinks, segmentLinks } from '@/seo/routes';
 import { nicheIcons, type Niche } from '../niches';
 
 /** "Por que ter um site": os ganhos concretos para o segmento. */
@@ -101,6 +101,10 @@ export function NicheLinks({ current }: { current?: string }) {
             );
           })}
           <li data-reveal><Link to="/criacao-de-sites" className="nc-link">Criação de sites para qualquer negócio</Link></li>
+        </ul>
+        <h3 className="bl-sub">Guias para decidir</h3>
+        <ul className="sv-chips">
+          {articleLinks.map(l => <li key={l.to}><Link to={l.to}>{l.label}</Link></li>)}
         </ul>
       </div>
     </section>

@@ -3,6 +3,7 @@ import { SubpageHeader } from '@/shared/ui/SubpageHeader';
 import { PromoBar } from '@/features/services/components/PromoBar';
 import { ServicesHero } from '@/features/services/components/ServicesHero';
 import { ServicesFaq, ServicesIncluded, ServicesNiches, ServicesPlans } from '@/features/services/components/ServicesSections';
+import { NicheLinks } from '@/features/services/components/NicheSections';
 import { isPromoActive } from '@/features/services/data';
 import { servicesJsonLd } from '@/features/services/seo';
 import { ContactSection, ProcessSection, ProjectsSection, ReviewsSection } from '@/features/home/sections';
@@ -45,6 +46,8 @@ export function ServicesPage() {
           <ProcessSection />
           <ReviewsSection />
           <ServicesFaq />
+          {/* páginas por segmento e guias só existem em português */}
+          {lang === 'pt' && <NicheLinks />}
           <ContactSection />
         </main>
       </div>

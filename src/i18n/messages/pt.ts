@@ -15,7 +15,8 @@ export const pt = {
   } as Record<string, [string, string]>,
   hero: {
     available: 'Disponível para projetos', role: 'Engenheira de Software',
-    leadPre: 'Crio ', leadStrong: 'soluções modernas, de alta performance e com identidade', leadPost: ', da ideia até a publicação.',
+    h1Sub: 'Desenvolvedora web · Criação de sites e apps',
+    leadPre: 'Crio ', leadStrong: 'sites, landing pages, lojas virtuais e apps', leadPost: ' modernos, rápidos e com identidade, da ideia até a publicação.',
     start: 'PRESS START', resume: 'Currículo ↗',
   },
   about: {

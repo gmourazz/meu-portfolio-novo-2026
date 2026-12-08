@@ -31,7 +31,7 @@ Regras:
 1. `data/` e `i18n/messages` não importam componentes.
 2. `features/*` não importam umas das outras; o que for comum sobe para `shared/`.
 3. Componentes de apresentação não mexem no DOM diretamente: animação e observers ficam em hooks (`shared/motion`). Os componentes só marcam elementos com `data-pf="..."`, `data-reveal`, `data-tilt`, etc.
-4. Todo texto visível vem de `i18n/messages`. O tipo `Messages` é derivado do `pt.ts`. Exceção: as páginas por segmento (`features/services/niches.ts`) só existem em português e guardam o próprio texto.
+4. Todo texto visível vem de `i18n/messages`. O tipo `Messages` é derivado do `pt.ts`. Exceção: as páginas por segmento (`features/services/niches.ts`) e os guias do blog (`features/blog/articles.ts`) só existem em português e guardam o próprio texto.
 5. Imports entre pastas usam o alias `@/` (= `src/`).
 
 ## Movimento
@@ -48,7 +48,7 @@ Com `prefers-reduced-motion`, `motion` vira `false` e só o essencial roda (prog
 - No build, `scripts/seo-head.mjs` escreve o `<head>` (canonical, hreflang, Open Graph, Twitter, JSON-LD) em `index.html`; `scripts/postbuild.mjs` gera `projects.html`, `404.html`, redirecionamentos das páginas antigas (páginas HTML de apoio + 301 reais em `dist/_redirects` para o Netlify e num bloco gerado do `.htaccess` para a Hostinger) e o `sitemap.xml` (com `lastmod` e alternates de idioma).
 - **Pré-renderização:** `npm run build` (`scripts/build.mjs`) faz o build do navegador, depois um build SSR de `src/entry-server.tsx`, e o `postbuild` renderiza cada rota do `seo.json` dentro do `<div id="root">`. Buscadores e IAs recebem o conteúdo completo sem rodar JavaScript; no navegador, `main.tsx` usa `hydrateRoot`. Para a hidratação bater, o primeiro render precisa ser igual ao do build: hooks de navegador usam `useSyncExternalStore` com valor de servidor (`useMediaQuery`, `useNow` com `__BUILD_TIME__`) e o idioma começa sempre em português (EN/ES carregam num efeito). O `entry-server` remove bytes nulos que o React 18 deixa quando um acento cai na divisa do buffer.
 - Em runtime, `useSeo` mantém title, canonical, hreflang e `<html lang>` em dia ao trocar de rota/idioma. Os dados estruturados de cada página (`CollectionPage`, `Service`, `FAQPage`, `BreadcrumbList`) ficam no corpo via `<JsonLd>`, então já saem no HTML pré-renderizado.
-- Rotas com `"langs": ["pt"]` no `seo.json` só têm hreflang pt-BR + x-default (head, `useSeo` e sitemap). `"label"` marca as páginas por segmento: vira rota, link no rodapé (em português) e link entre elas.
+- Rotas com `"langs": ["pt"]` no `seo.json` só têm hreflang pt-BR + x-default (head, `useSeo` e sitemap). `"kind"` diz o que a rota é: `segment` (página por segmento) ou `article` (guia do blog); `"label"` é o nome curto nos links. As rotas desses dois tipos saem sozinhas do `seo.json` (`segmentLinks` e `articleLinks` em `src/seo/routes.ts`).
 - `public/llms.txt` resume serviços, preços e páginas para assistentes de IA; `robots.txt` libera explicitamente os robôs de busca de IA.
 - Idioma: `?lang=en|es` na URL > preferência salva > português. O idioma do navegador **não** é usado de propósito (buscadores precisam ver sempre o mesmo conteúdo em `/`).
 
@@ -76,3 +76,9 @@ Com `prefers-reduced-motion`, `motion` vira `false` e só o essencial roda (prog
 - Conteúdo em `features/services/niches.ts` (motivos, checklist, FAQ, mensagem do WhatsApp). Os cases vêm do catálogo `data/projects.ts` pela imagem, então descrição, link e depoimento ficam em um lugar só.
 - Para criar outra: adicione a rota no `seo.json` (com `langs` e `label`) e o conteúdo em `niches.ts` com o mesmo `slug`. A rota, o sitemap, o rodapé e os links entre páginas saem sozinhos.
 - `plans: false` esconde os planos de site e os preços do JSON-LD (usado na loja virtual, que tem orçamento próprio).
+
+## Blog
+
+- `/blog` lista os guias; cada guia fica na raiz (`/quanto-custa-um-site`), sem `/blog/` no caminho, para não haver pasta e arquivo com o mesmo nome no Netlify e no Apache.
+- Conteúdo em `features/blog/articles.ts`: seções com parágrafos e listas; `[texto](/rota)` vira link interno e `**texto**` vira negrito (`RichText`). Cada guia gera `BlogPosting`, `BreadcrumbList` e, se tiver `faq`, `FAQPage`.
+- Para publicar um guia: rota no `seo.json` com `"kind": "article"`, `"langs": ["pt"]` e `"label"`, e o conteúdo em `articles.ts` com o mesmo `slug`. Rota, sitemap e links de "Leia também" saem sozinhos; atualize também o `public/llms.txt`.

@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 import {
   CalendarCheck, CreditCard, FileCheck2, Gauge, HeartPulse, Landmark, MessageCircle, Plane, Scale,
-  Search, ShieldCheck, ShoppingBag, Sparkles, Star, Target, Truck,
+  Ruler, Search, ShieldCheck, ShoppingBag, Sparkles, Star, Target, Truck,
 } from 'lucide-react';
 
 /**
@@ -48,8 +48,8 @@ export const niches: Niche[] = [
     },
     cases: {
       title: ['Sites de saúde', 'que eu fiz'],
-      sub: 'Projetos reais, no ar, de profissionais que confiaram o consultório a mim.',
-      images: ['/projetos/draraiane.webp', '/projetos/dramarcella.webp'],
+      sub: 'Projetos reais, no ar, de profissionais e clínicas que confiaram o atendimento a mim.',
+      images: ['/projetos/draraiane.webp', '/projetos/dramarcella.webp', '/projetos/ignis.webp'],
     },
     faq: [
       ['Quanto custa um site para médico ou psicólogo?', 'Uma one page para consultório começa em R$ 590 e um site completo, com várias páginas e blog, começa em R$ 1.990. Na promoção de fim de ano esses valores caem para R$ 490 e R$ 1.590.'],
@@ -120,6 +120,38 @@ export const niches: Niche[] = [
       ['Consigo usar as páginas em anúncios?', 'Sim. As landing pages são feitas para isso: carregam rápido, têm uma chamada clara e podem receber o pixel do Meta e o Google Ads.'],
       ['Dá para vender o pacote direto no site?', 'Dá. O mais comum no turismo é fechar pelo WhatsApp, mas posso integrar pagamento online quando fizer sentido.'],
       ['Posso atualizar datas e preços sozinha?', 'Posso deixar um painel simples para você editar, ou cuidar das atualizações para você no plano de manutenção.'],
+    ],
+  },
+  {
+    slug: '/site-para-arquitetos-e-designers-de-interiores',
+    short: 'Arquitetos e designers',
+    kicker: 'Sites para arquitetura e interiores · portfólio online',
+    title: ['Site para arquitetos', 'e designers de interiores'],
+    lead: 'Para quem trabalha com ambientes, o site é o portfólio que nunca sai de casa. Eu crio sites para arquitetos, designers de interiores e paisagistas que mostram os projetos em imagens grandes, explicam cada serviço com clareza e transformam a visita em pedido de orçamento pelo WhatsApp.',
+    wa: 'Oi Geovanna! Vi sua página de sites para arquitetos e designers e quero um site para o meu escritório. Podemos conversar?',
+    why: {
+      title: ['Por que o seu', 'portfólio precisa de um site'],
+      items: [
+        [Sparkles, 'Seus projetos em destaque', 'Galerias que valorizam renders e fotos de obra, sem a compressão e o corte das redes sociais.'],
+        [Search, 'Ser encontrado na sua cidade', 'Quem vai reformar busca "designer de interiores em [cidade]". O site responde essa busca.'],
+        [MessageCircle, 'Orçamento sem ida e volta', 'Formulário que já pergunta tipo de ambiente, metragem e prazo e envia tudo pronto para o seu WhatsApp.'],
+        [Gauge, 'Leve, mesmo com muitas fotos', 'Imagens otimizadas para a galeria abrir rápido no celular.'],
+      ],
+    },
+    must: {
+      title: ['O que não pode', 'faltar no site'],
+      items: ['Portfólio por tipo de projeto (residencial, comercial, planejados)', 'Antes e depois e fotos da obra pronta', 'Serviços explicados: projeto, consultoria, acompanhamento de obra', 'Como funciona o seu processo, etapa por etapa', 'Formulário de orçamento que vai para o WhatsApp', 'Depoimentos de clientes', 'Registro profissional (CAU ou ABD) e região atendida', 'Versão para celular impecável'],
+    },
+    cases: {
+      title: ['Site de interiores', 'que eu fiz'],
+      sub: 'O site da Giselle Anjos tem serviços, galeria de projetos em 3D e um formulário de orçamento que monta a mensagem para o WhatsApp.',
+      images: ['/projetos/designergiselle.webp'],
+    },
+    faq: [
+      ['Quanto custa um site para arquiteto ou designer?', 'Uma one page com portfólio começa em R$ 590 e um site completo, com páginas por tipo de projeto, começa em R$ 1.990. Na promoção de fim de ano: R$ 490 e R$ 1.590.'],
+      ['Consigo adicionar projetos novos depois?', 'Sim. Posso deixar um jeito simples de você subir novos projetos, ou cuidar das atualizações para você.'],
+      ['As fotos não vão deixar o site lento?', 'Não. Todas as imagens são convertidas para formatos modernos e carregadas só quando aparecem na tela.'],
+      ['Atende arquitetos de qualquer cidade?', 'Sim, o atendimento é todo online, com reuniões por vídeo e conversa pelo WhatsApp, para todo o Brasil.'],
     ],
   },
   {
@@ -203,4 +235,5 @@ export const nicheIcons: Record<string, LucideIcon> = {
   '/site-para-agencia-de-viagens': Plane,
   '/loja-virtual': ShoppingBag,
   '/landing-page': Target,
+  '/site-para-arquitetos-e-designers-de-interiores': Ruler,
 };

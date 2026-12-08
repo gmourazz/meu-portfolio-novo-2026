@@ -35,14 +35,17 @@ export function HeroSection() {
         <span><BadgeCheck data-pf="dot" size={18} className="pf-ok" /><span className="pf-ink">{t.available}</span></span>
       </div>
 
+      {/* O H1 leva o nome e o que eu faço (o que o Google lê como assunto da página). O selo de nível vem do CSS
+          (data-lvl) e a foto tem alt vazio, para não entrarem no texto do título. */}
       <h1 className="pf-h1">
+        <span className="pf-h1-sub pf-mono">{t.h1Sub}</span>
         <span data-pf="name1" className="pf-h1-l1" onMouseEnter={glitch}>Geovanna</span>
         <span data-pf="name2" className="pf-h1-l2">
           <span data-tilt className="pf-avatar">
             <span className="pf-avatar-img">
-              <img src="/eu.webp" alt="Geovanna Moura" className="pf-portrait" />
+              <img src="/eu.webp" alt="" className="pf-portrait" />
             </span>
-            <span className="pf-avatar-lvl">LVL 24</span>
+            <span className="pf-avatar-lvl" data-lvl="LVL 24" aria-hidden />
           </span>
           <span onMouseEnter={glitch} style={{ cursor: 'default' }}>Moura<span style={{ color: 'var(--neon)' }}>.</span></span>
         </span>

@@ -43,5 +43,5 @@ export const includedIcons: LucideIcon[] = [Palette, Smartphone, Search, Gauge, 
 /** Página por segmento de cada chip de `services.niches` (mesma ordem; null quando não há página própria). Os links só aparecem em português. */
 export const nicheChipLinks: (string | null)[] = [
   '/site-para-medicos-e-psicologos', '/site-para-medicos-e-psicologos', '/site-para-advogados', '/loja-virtual',
-  '/site-para-agencia-de-viagens', null, null, null,
+  '/site-para-agencia-de-viagens', '/site-para-arquitetos-e-designers-de-interiores', null, null,
 ];

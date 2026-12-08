@@ -16,7 +16,8 @@ export const en: Messages = {
   },
   hero: {
     available: 'Available for projects', role: 'Software Engineer',
-    leadPre: 'I build ', leadStrong: 'modern, high-performance solutions with their own identity', leadPost: ', from the first idea to launch.',
+    h1Sub: 'Web developer · Websites and apps',
+    leadPre: 'I build ', leadStrong: 'websites, landing pages, online stores and apps', leadPost: ' that are modern, fast and full of identity, from the first idea to launch.',
     start: 'PRESS START', resume: 'Résumé ↗',
   },
   about: {

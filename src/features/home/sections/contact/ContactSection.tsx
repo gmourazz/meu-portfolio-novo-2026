@@ -46,6 +46,7 @@ export function ContactSection() {
           {lang === 'pt' && (
             <nav className="pf-footer-links" aria-label="Sites por segmento">
               {segmentLinks.map(l => <Link key={l.to} to={l.to}>{l.label}</Link>)}
+              <Link to="/blog">Blog</Link>
             </nav>
           )}
           <a href="#inicio">{t.top}</a>

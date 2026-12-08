@@ -79,7 +79,8 @@
       },
       "description": {
         "pt": "Criação de site para médicos, psicólogos, psiquiatras e clínicas: design acolhedor, agendamento pelo WhatsApp, SEO local e textos dentro das regras do CFM e do CFP. Orçamento grátis."
-      }
+      },
+      "kind": "segment"
     },
     "/site-para-advogados": {
       "langs": [
@@ -95,7 +96,8 @@
       },
       "description": {
         "pt": "Criação de site para advogados e escritórios de advocacia: visual sóbrio, áreas de atuação, blog jurídico e contato pelo WhatsApp, seguindo o Provimento 205/2021 da OAB. Orçamento grátis."
-      }
+      },
+      "kind": "segment"
     },
     "/site-para-agencia-de-viagens": {
       "langs": [
@@ -111,6 +113,24 @@
       },
       "description": {
         "pt": "Criação de site e landing page para agência de viagens: uma página por roteiro, fotos que vendem, itinerário dia a dia e venda pelo WhatsApp. Prontas para anúncios. Orçamento grátis."
+      },
+      "kind": "segment"
+    },
+    "/site-para-arquitetos-e-designers-de-interiores": {
+      "langs": [
+        "pt"
+      ],
+      "kind": "segment",
+      "label": "Sites para arquitetos e designers",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.8"
+      },
+      "title": {
+        "pt": "Site para Arquitetos e Designers de Interiores | Geovanna Moura"
+      },
+      "description": {
+        "pt": "Criação de site e portfólio online para arquitetos e designers de interiores: projetos em destaque, galeria leve, orçamento pelo WhatsApp e SEO para ser encontrado na sua cidade."
       }
     },
     "/loja-virtual": {
@@ -127,7 +147,8 @@
       },
       "description": {
         "pt": "Criação de loja virtual própria: PIX e cartão com Mercado Pago, frete dos Correios via Melhor Envio, cupons e painel para gerenciar produtos e pedidos. Sem mensalidade de plataforma."
-      }
+      },
+      "kind": "segment"
     },
     "/landing-page": {
       "langs": [
@@ -143,6 +164,124 @@
       },
       "description": {
         "pt": "Criação de landing page profissional e rápida, com design exclusivo, WhatsApp, pixel do Meta e Google Ads, pronta para converter tráfego de anúncios. Preço fechado e orçamento grátis."
+      },
+      "kind": "segment"
+    },
+    "/blog": {
+      "langs": [
+        "pt"
+      ],
+      "sitemap": {
+        "changefreq": "weekly",
+        "priority": "0.7"
+      },
+      "title": {
+        "pt": "Blog: guias para criar um site que traz clientes | Geovanna Moura"
+      },
+      "description": {
+        "pt": "Guias práticos sobre criação de sites: quanto custa, como criar, landing page ou site institucional, como aparecer no Google e quando migrar do Wix ou WordPress."
+      }
+    },
+    "/quanto-custa-um-site": {
+      "langs": [
+        "pt"
+      ],
+      "kind": "article",
+      "label": "Quanto custa um site",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.7"
+      },
+      "title": {
+        "pt": "Quanto Custa um Site em 2026? Valores Reais e o que Muda o Preço"
+      },
+      "description": {
+        "pt": "Quanto custa fazer um site: valores de one page, landing page, site institucional e loja virtual, custos de domínio e hospedagem e como comparar orçamentos sem cair em cilada."
+      }
+    },
+    "/como-criar-um-site-profissional": {
+      "langs": [
+        "pt"
+      ],
+      "kind": "article",
+      "label": "Como criar um site profissional",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.7"
+      },
+      "title": {
+        "pt": "Como Criar um Site Profissional para o seu Negócio: Passo a Passo"
+      },
+      "description": {
+        "pt": "Passo a passo para criar um site profissional: objetivo, formato, domínio, conteúdo, design, celular, SEO e publicação. O mesmo processo que uso com meus clientes."
+      }
+    },
+    "/landing-page-ou-site-institucional": {
+      "langs": [
+        "pt"
+      ],
+      "kind": "article",
+      "label": "Landing page ou site institucional",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.7"
+      },
+      "title": {
+        "pt": "Landing Page ou Site Institucional: Qual Escolher? | Geovanna Moura"
+      },
+      "description": {
+        "pt": "Diferença entre landing page e site institucional, quando usar cada um e quando vale ter os dois, com exemplos reais de clientes."
+      }
+    },
+    "/preciso-de-site-se-tenho-instagram": {
+      "langs": [
+        "pt"
+      ],
+      "kind": "article",
+      "label": "Preciso de site se tenho Instagram?",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.7"
+      },
+      "title": {
+        "pt": "Preciso de um Site se Já Tenho Instagram? | Geovanna Moura"
+      },
+      "description": {
+        "pt": "Por que ter um site mesmo com um bom Instagram: aparecer no Google, ter um endereço que é seu, explicar melhor os serviços e passar credibilidade."
+      }
+    },
+    "/como-aparecer-no-google": {
+      "langs": [
+        "pt"
+      ],
+      "kind": "article",
+      "label": "Como aparecer no Google",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.7"
+      },
+      "title": {
+        "pt": "Como Fazer meu Site Aparecer no Google: Guia de SEO para Pequenos Negócios"
+      },
+      "description": {
+        "pt": "Guia prático de SEO: Search Console, Perfil da Empresa no Google, uma página por serviço, títulos, velocidade, conteúdo e links. Em ordem de prioridade."
+      }
+    },
+    "/migrar-site-do-wix-wordpress-ou-canva": {
+      "langs": [
+        "pt"
+      ],
+      "kind": "article",
+      "label": "Sair do Wix, WordPress ou Canva",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.7"
+      },
+      "title": {
+        "pt": "Vale a Pena Sair do Wix, WordPress ou Canva? Como Migrar sem Perder o Google"
+      },
+      "description": {
+        "pt": "Sinais de que é hora de trocar o construtor por um site próprio, casos reais de migração e como manter a posição no Google com redirecionamentos 301."
       }
     }
   },
